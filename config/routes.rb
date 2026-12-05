@@ -18,6 +18,7 @@ Rails.application.routes.draw do
   # Omniauth support
   post '/auth/:provider/callback', to: 'sessions#create'
   get '/auth/:provider/callback', to: 'sessions#create'
+  get '/login', to: 'sessions#new'
   delete '/logout', to: 'sessions#destroy'
   resources :auths, only: %i[index new create destroy]
 
