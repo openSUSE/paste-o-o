@@ -16,6 +16,10 @@ class SessionsController < ApplicationController
 
   def destroy
     session[:auth_id] = nil
-    redirect_to root_path, notice: t(:logout_success)
+    if (oidc = Rails.configuration.site.dig(:authentication, :openid_connect))
+      redirect_to "/auth/#{oidc[:name]}/logout"
+    else
+      redirect_to root_path, notice: t(:logout_success)
+    end
   end
 end

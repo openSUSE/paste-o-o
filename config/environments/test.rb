@@ -52,4 +52,16 @@ Rails.application.configure do
 
   # Annotate rendered view with file names.
   # config.action_view.annotate_rendered_view_with_filenames = true
+
+  config.middleware.use(Class.new do
+    def initialize(app) = @app = app
+
+    def call(env)
+      if env['PATH_INFO'].match?(%r{\A/auth/[^/]+/logout\z})
+        [302, { 'Location' => '/' }, []]
+      else
+        @app.call(env)
+      end
+    end
+  end)
 end
