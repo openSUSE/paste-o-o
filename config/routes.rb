@@ -21,6 +21,8 @@ Rails.application.routes.draw do
   delete '/logout', to: 'sessions#destroy'
   resources :auths, only: %i[index new create destroy]
 
+  get '/login', to: 'sessions#new'
+
   # Defines the root path route ("/")
   root 'pastes#new'
 

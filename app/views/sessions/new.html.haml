@@ -1,0 +1,5 @@
+= form_tag("/auth/#{oidc[:name]}", method: :post, id: 'auto-login') do
+  %noscript
+    %button.btn.btn-primary{ type: 'submit' }= t(:login)
+:javascript
+  document.getElementById('auto-login').submit();

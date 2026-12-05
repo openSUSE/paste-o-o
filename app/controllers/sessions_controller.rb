@@ -4,6 +4,10 @@
 class SessionsController < ApplicationController
   skip_before_action :verify_authenticity_token, only: [:create]
 
+  def new
+    redirect_to root_path if user_signed_in?
+  end
+
   def create
     auth = Auth.from_omniauth(request.env['omniauth.auth'])
     if auth.user.valid?
@@ -16,6 +20,10 @@ class SessionsController < ApplicationController
 
   def destroy
     session[:auth_id] = nil
-    redirect_to root_path, notice: t(:logout_success)
+    if (oidc = Rails.configuration.site.dig(:authentication, :openid_connect))
+      redirect_to "/auth/#{oidc[:name]}/logout"
+    else
+      redirect_to root_path, notice: t(:logout_success)
+    end
   end
 end
