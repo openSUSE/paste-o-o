@@ -41,6 +41,7 @@
                 %hr.dropdown-divider
               %li
                 = button_to t(:log_out), '/logout',
+                            data: { turbo: false },
                             method: :delete,
                             class: 'dropdown-item text-danger'
         - else
